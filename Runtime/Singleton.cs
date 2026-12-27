@@ -6,6 +6,7 @@ namespace Loju
     {
 
         protected static T _instance;
+
         private static readonly object _instanceLock = new object();
         private static bool _quitting = false;
 
@@ -36,7 +37,7 @@ namespace Loju
         protected virtual void Awake()
         {
             if (_instance == null) _instance = gameObject.GetComponent<T>();
-            else if (_instance.GetInstanceID() != GetInstanceID())
+            else if (_instance.GetEntityId() != GetEntityId())
             {
                 Destroy(gameObject);
                 throw new System.Exception(string.Format("Instance of {0} already exists, removing {1}", GetType().FullName, ToString()));
